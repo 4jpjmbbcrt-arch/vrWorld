@@ -7,45 +7,143 @@
 <style>
 body {
     margin: 0;
+    overflow: hidden;
     background: black;
-    color: #00ffcc;
     font-family: monospace;
     direction: rtl;
+    color: #00ffcc;
 }
 
-.center {
-    text-align: center;
-    padding: 50px;
+/* חדר VR */
+#room {
+    width: 2000px;
+    height: 1200px;
+    background: radial-gradient(#0b1a1a, #000);
+    position: relative;
+    transform-origin: center;
 }
 
-.glow {
-    font-size: 20px;
-    text-shadow: 0 0 10px #00ffcc;
+/* מצלמה */
+#viewport {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    cursor: grab;
+}
+
+/* UI */
+.panel {
+    position: absolute;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid #00ffcc;
+    padding: 10px;
+    border-radius: 8px;
+    width: 220px;
+}
+
+#info1 { top: 150px; left: 200px; }
+#info2 { top: 500px; left: 800px; }
+#info3 { top: 250px; left: 1400px; }
+
+/* נקודות חקירה */
+.point {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #00ffcc;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px #00ffcc;
+}
+
+#p1 { top: 200px; left: 250px; }
+#p2 { top: 520px; left: 820px; }
+#p3 { top: 260px; left: 1450px; }
+
+#overlay {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(0,0,0,0.8);
+    padding: 10px;
+    border: 1px solid #00ffcc;
+    border-radius: 8px;
+    max-width: 300px;
 }
 </style>
+
 </head>
 
 <body>
 
-<div class="center">
+<div id="overlay">
+🥽 VR מחסן 7<br>
+זוזו עם גרירה בעכבר / אצבע<br>
+לחצו על נקודות לחקירה
+</div>
 
-<p class="glow">🧠 גישה ליחידה C-07 מאושרת</p>
+<div id="viewport" onmousedown="startDrag(event)" onmouseup="stopDrag()" onmousemove="drag(event)">
 
-<p class="glow">📍 מיקום: מחסן עירוני נטוש</p>
-<p class="glow">סטטוס: סגור רשמית לפני 7 שנים</p>
+<div id="room">
 
-<p class="glow">⚠ פעילות חריגה זוהתה לאחר הסגירה</p>
+<!-- מידע של שלב 1 -->
+<div class="panel" id="info1">
+📍 מחסן 7<br>
+סגור לפני 7 שנים<br>
+גישה מוגבלת
+</div>
 
-<p class="glow">🔐 גישה פנימית: M77</p>
+<div class="panel" id="info2">
+🔐 קוד מערכת:<br>
+M77
+</div>
 
-<hr>
+<div class="panel" id="info3">
+⚠ פעילות חריגה מזוהה<br>
+תנועה לא מזוהה בתוך המבנה
+</div>
 
-<p class="glow">מערכת: היחידה משמשת לאחסון מידע מסווג בלבד</p>
-<p class="glow">אין גישה פיזית ללא אישור מיוחד</p>
-
-<p class="glow">⚠ חיבור בזמן אמת למערכת עדיין פעיל</p>
+<!-- נקודות אינטראקטיביות -->
+<div class="point" id="p1" onclick="show('מצלמות פנימיות: תנועה קלה במסדרון')"></div>
+<div class="point" id="p2" onclick="show('מערכת אבטחה: חיבור פעיל בזמן אמת')"></div>
+<div class="point" id="p3" onclick="show('זוהה אות חלש בתוך המחסן')"></div>
 
 </div>
+
+</div>
+
+<script>
+
+let isDragging = false;
+let startX, startY;
+let offsetX = 0, offsetY = 0;
+
+function startDrag(e) {
+    isDragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+}
+
+function stopDrag() {
+    isDragging = false;
+}
+
+function drag(e) {
+    if(!isDragging) return;
+
+    offsetX += e.movementX;
+    offsetY += e.movementY;
+
+    document.getElementById("room").style.transform =
+        `translate(${offsetX}px, ${offsetY}px)`;
+}
+
+function show(text) {
+    document.getElementById("overlay").innerHTML =
+        "🥽 VR מחסן 7<br><br>" + text;
+}
+
+</script>
 
 </body>
 </html>
